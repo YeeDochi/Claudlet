@@ -4,6 +4,8 @@
 
 [![PyPI](https://img.shields.io/pypi/v/claudlet)](https://pypi.org/project/claudlet/)
 
+**🌐 [See it move on the site →](https://yeedochi.github.io/Claudlet/)**
+
 A tiny pixel creature that lives on your desktop and reacts to **Claude Code**
 (and Codex) in real time — it types while the agent works, waits when it needs
 you, celebrates when it's done, and roams around while you code. Click it to

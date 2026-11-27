@@ -4,6 +4,8 @@
 
 [![PyPI](https://img.shields.io/pypi/v/claudlet)](https://pypi.org/project/claudlet/)
 
+**🌐 [사이트에서 움직이는 걸 직접 보기 →](https://yeedochi.github.io/Claudlet/ko/)**
+
 **Claude Code**(와 Codex)의 활동에 실시간으로 반응하는, 데스크톱 위에 사는 작은 픽셀
 크리처예요. 에이전트가 일하면 타이핑하고, 입력이 필요하면 기다리고, 끝나면 신나하고,
 코딩하는 동안 화면을 돌아다녀요. 클릭하면 터미널을 앞으로 가져와요.
