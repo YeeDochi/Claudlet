@@ -973,7 +973,7 @@ async function start() {
       } else if (f && f.kind === "drag") {
         // the edge that leads back toward home: docs' right edge, the pet clinging to it
         const holdX = () => docs.offsetLeft + docs.offsetWidth + cell[0] / 2 - 6 + (f.dx || 0);
-        const holdY = docs.offsetTop + docs.offsetHeight * 0.75;
+        const holdY = docs.offsetTop + docs.offsetHeight * 0.75 + (f.dy || 0);
         if (f.phase === "run") {
           const dx = holdX() - p.x;
           if (Math.abs(dx) <= 320 || t >= FETCH_RUN_MS) {
@@ -990,15 +990,22 @@ async function start() {
           pose = "strain"; p.facing = -1; p.x = holdX(); p.y = holdY;
           if (t >= FETCH_GRIP_MS) {
             f.phase = "haul"; f.t0 = now;
+            // toward where it came from (bottom right), diagonally: on a narrow desk there's
+            // little room sideways but plenty downwards, so the haul still shows
+            const toLeft = desk.clientWidth - cell[0] + 6 - docs.offsetWidth;
+            const toTop = L - docs.offsetHeight - 8;
+            f.vx = Math.max(0, toLeft - docs.offsetLeft);
+            f.vy = Math.max(0, toTop - docs.offsetTop);
+            f.dist = Math.hypot(f.vx, f.vy) || 1;
             // no farther per heave than the pet can manage: max(120, 2 x its window width)
-            const total = Math.max(0, home() - 40 - (docs.offsetLeft + docs.offsetWidth));
-            f.points = tugPoints(0, total, Math.max(120, 2 * cell[0]));
+            f.points = tugPoints(0, f.dist, Math.max(120, 2 * cell[0]));
           }
         } else if (f.phase === "haul") {
           // it hangs on and tugs the window back toward where it came from
           const g = tugAt(0, f.points, t, FETCH_TUG_MS, FETCH_TUG_REST);
-          f.dx = g.pos;
-          docs.style.transform = `translateX(${f.dx}px)`;
+          f.dx = (f.vx * g.pos) / f.dist;
+          f.dy = (f.vy * g.pos) / f.dist;
+          docs.style.transform = `translate(${f.dx}px, ${f.dy}px)`;
           p.x = holdX(); p.y = holdY; p.facing = -1;
           pose = g.moving ? "strain" : "settle";        // heave while it moves, catch a breath between
           if (g.done) { f.phase = "cheer"; f.t0 = now; icon.hidden = true; }
