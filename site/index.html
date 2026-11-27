@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claudlet — a desktop pet for your coding agent</title>
+<meta name="description" content="A little pixel creature that lives on your desktop and reacts to what Claude Code or Codex is doing.">
+<link rel="canonical" href="https://yeedochi.github.io/Claudlet/">
+<link rel="alternate" hreflang="en" href="https://yeedochi.github.io/Claudlet/">
+<link rel="alternate" hreflang="ko" href="https://yeedochi.github.io/Claudlet/ko/">
+<link rel="alternate" hreflang="x-default" href="https://yeedochi.github.io/Claudlet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="claudlet">
+<meta property="og:description" content="A little pixel creature that lives on your desktop and reacts to what your coding agent is doing.">
+<meta property="og:image" content="https://yeedochi.github.io/Claudlet/og.png">
+<meta property="og:url" content="https://yeedochi.github.io/Claudlet/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-base="." data-lang="en">
+<header class="wrap top">
+  <a class="wordmark" href="./">claudlet</a>
+  <nav>
+    <a href="details/">More</a>
+    <a href="https://github.com/YeeDochi/Claudlet">GitHub</a>
+    <a href="ko/" hreflang="ko" lang="ko">한국어</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1><span class="kicker">A tiny agent mascot</span><span class="title">CLAUDLET</span></h1>
+  <div class="install">
+    <pre id="install-cmd">pipx install claudlet
+claudlet-install</pre>
+    <button class="copy" type="button" data-copy="install-cmd" data-done="Copied">Copy</button>
+  </div>
+
+  <div id="stage" aria-label="Live demo: a claudlet reacting to a simulated agent session">
+    <div id="term">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>claude — ~/shop</span></div>
+      <ol id="term-lines" aria-live="polite"></ol>
+    </div>
+    <div id="pet" role="img" aria-label="claudlet"></div>
+    <div id="pet-caption" aria-hidden="true"></div>
+    
+  </div>
+  <div class="controls">
+    <span class="label">Try a creature</span>
+    <div id="avatars">
+      <button type="button" data-avatar="claudlet" aria-pressed="true">claudlet</button>
+      <button type="button" data-avatar="codex" aria-pressed="false">codex</button>
+      <button type="button" data-avatar="astronaut" aria-pressed="false">astronaut</button>
+      <button type="button" data-avatar="slime" aria-pressed="false">slime</button>
+    </div>
+    <button id="replay" type="button">Replay session</button>
+  </div>
+  <p class="hint">Drag it, throw it, click it</p>
+</section>
+
+<section class="wrap block">
+  <h2>Works with you</h2>
+  <p>It moves along with your work</p>
+  <div class="carousel" id="poses">
+    <button class="nav prev" type="button" aria-label="Previous">‹</button>
+    <ul class="track" tabindex="0" aria-label="Works with you"></ul>
+    <button class="nav next" type="button" aria-label="Next">›</button>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Works with friends</h2>
+  <p>Sub-agents show up as little creatures</p>
+  <div class="scene" id="agents">
+    <ol class="mini-log" aria-live="off"></ol>
+    <div class="floor"></div>
+  </div>
+  <a class="more-link" href="details/#luciel">More →</a>
+</section>
+
+<section class="wrap block">
+  <h2>Talks with you</h2>
+  <p>Every creature has its own personality</p>
+  <div class="scene talk" id="talk">
+    <div class="chat">
+      <div class="chat-head">Chat</div>
+      <ol class="chat-list" aria-live="polite"></ol>
+      <form><input type="text" placeholder="Say something to it" aria-label="Say something to it" maxlength="80"><button type="submit">Send</button></form>
+    </div>
+    <div class="talk-pet"><p class="answer" hidden></p></div>
+  </div>
+  <a class="more-link" href="details/#chat">More →</a>
+</section>
+
+<section class="wrap block">
+  <h2>Fetches windows</h2>
+  <p>It drags buried windows out, and brings back your terminal when clicked</p>
+  <div class="scene" id="fetch">
+    <div class="desk">
+      <div class="win slack" hidden><div class="wbar"><i></i>Slack</div><div class="wbody"><span></span><span></span><span></span></div></div>
+      <div class="win term"><div class="wbar"><i></i>claude — ~/shop</div><div class="wbody mono">&gt; _</div></div>
+      <div class="win browser"><div class="wbar"><i></i>Docs</div><div class="wbody"><span></span><span></span></div></div>
+      <div class="win editor"><div class="wbar"><i></i>auth.py</div><div class="wbody mono">def login():</div></div>
+      <div class="taskbar" aria-hidden="true"><span class="task slack">S</span><span class="task term">&gt;_</span><span class="task-clock">11:52</span></div>
+      <div class="carry" hidden aria-hidden="true">S</div>
+    </div>
+    <div class="fetch-actions"><button class="fetch-min" type="button">Bring back Slack</button><button class="fetch-drag" type="button">Drag Docs over</button></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>Make it yours</h2>
+  <p>Make your own with the make skill</p>
+  <div class="carousel" id="creatures">
+    <button class="nav prev" type="button" aria-label="Previous">‹</button>
+    <ul class="track" tabindex="0" aria-label="Make it yours"></ul>
+    <button class="nav next" type="button" aria-label="Next">›</button>
+  </div>
+  <div class="more-links"><a class="more-link" href="details/#settings">Settings →</a><a class="more-link" href="details/#make">Make your own →</a></div>
+</section>
+
+<div class="wrap sep" role="separator"></div>
+<a class="to-details" href="details/" aria-label="More"><span class="arrow" aria-hidden="true">↓</span><span>More</span></a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/YeeDochi/Claudlet">GitHub</a>
+    <a href="https://github.com/YeeDochi/Claudlet#readme">README</a>
+    <a href="https://github.com/YeeDochi/Claudlet/blob/master/docs/usage.md">Usage</a>
+    <a href="https://github.com/YeeDochi/Claudlet/blob/master/docs/platform.md">Platforms</a>
+    <a href="https://github.com/YeeDochi/Claudlet/releases/latest">Releases</a>
+    <a href="https://pypi.org/project/claudlet/">PyPI</a>
+    <span>Art CC0</span>
+  </div>
+</footer>
+<script type="module" src="assets/site.js"></script>
+<script type="module" src="assets/theme.js"></script>
+</body>
+</html>

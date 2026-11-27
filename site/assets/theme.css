@@ -1,0 +1,30 @@
+/* The site's look, applied by theme.js: terminal sessions (term) holding pixel desktops (desk). */
+
+/* ---------- desk: pixel night wallpaper ---------- */
+.theme-desk #stage.wallpaper, .theme-desk .scene.wallpaper, .theme-desk .desk.wallpaper {
+  background-color: #191B3A; background-size: cover; background-position: center bottom; image-rendering: pixelated;
+}
+.theme-desk .slide { background: #232650; }
+
+/* ---------- term: the page as terminal sessions ---------- */
+.theme-term { background: #121327; }
+.theme-term .block {
+  border-top: 0; margin-top: 44px; padding: 0 24px 26px;
+  background: var(--term); border: 1px solid #2B2E5C; border-radius: 12px; overflow: hidden;
+}
+.theme-term .term-chrome {
+  display: flex; align-items: center; gap: 7px; height: 30px; margin: 0 -24px 22px; padding: 0 12px;
+  background: var(--bar); font: 12px var(--mono); color: var(--muted);
+}
+.theme-term .term-chrome i { width: 10px; height: 10px; border-radius: 50%; background: #5A5F9E; }
+.theme-term .term-chrome span { margin-left: 8px; }
+.theme-term .block h2 { font-family: var(--mono); font-size: 24px; }
+.theme-term .block h2::before { content: attr(data-prompt) " "; color: var(--glow); }
+.theme-term .block h2::after { content: ""; display: inline-block; width: .55em; height: 1em; margin-left: 6px;
+  vertical-align: -0.12em; background: var(--ink); animation: blink 1.1s steps(1) infinite; }
+.theme-term .block p.comment { font-family: var(--mono); color: #7E86C9; }
+.theme-term .block p.comment::before { content: "# "; }
+.theme-term .scene, .theme-term .slide { background: #1B1D3D; }
+.theme-term .sep { display: none; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .theme-term .block h2::after { animation: none; } }

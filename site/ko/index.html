@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claudlet — 코딩 에이전트와 같이 사는 데스크톱 펫</title>
+<meta name="description" content="Claude Code나 Codex가 하는 일에 맞춰 반응하는, 데스크톱 위에 사는 작은 픽셀 크리처.">
+<link rel="canonical" href="https://yeedochi.github.io/Claudlet/ko/">
+<link rel="alternate" hreflang="en" href="https://yeedochi.github.io/Claudlet/">
+<link rel="alternate" hreflang="ko" href="https://yeedochi.github.io/Claudlet/ko/">
+<link rel="alternate" hreflang="x-default" href="https://yeedochi.github.io/Claudlet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="claudlet">
+<meta property="og:description" content="코딩 에이전트가 뭘 하는지에 맞춰 반응하는, 데스크톱 위에 사는 작은 픽셀 크리처.">
+<meta property="og:image" content="https://yeedochi.github.io/Claudlet/og.png">
+<meta property="og:url" content="https://yeedochi.github.io/Claudlet/ko/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body data-base=".." data-lang="ko">
+<header class="wrap top">
+  <a class="wordmark" href="./">claudlet</a>
+  <nav>
+    <a href="details/">자세히</a>
+    <a href="https://github.com/YeeDochi/Claudlet">GitHub</a>
+    <a href="../" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap hero">
+  <h1><span class="kicker">작은 에이전트 마스코트</span><span class="title">CLAUDLET</span></h1>
+  <div class="install">
+    <pre id="install-cmd">pipx install claudlet
+claudlet-install</pre>
+    <button class="copy" type="button" data-copy="install-cmd" data-done="복사됨">복사</button>
+  </div>
+
+  <div id="stage" aria-label="라이브 데모: 가상 에이전트 세션에 반응하는 크리처">
+    <div id="term">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>claude — ~/shop</span></div>
+      <ol id="term-lines" aria-live="polite"></ol>
+    </div>
+    <div id="pet" role="img" aria-label="claudlet"></div>
+    <div id="pet-caption" aria-hidden="true"></div>
+    
+  </div>
+  <div class="controls">
+    <span class="label">크리처 바꿔 보기</span>
+    <div id="avatars">
+      <button type="button" data-avatar="claudlet" aria-pressed="true">claudlet</button>
+      <button type="button" data-avatar="codex" aria-pressed="false">codex</button>
+      <button type="button" data-avatar="astronaut" aria-pressed="false">astronaut</button>
+      <button type="button" data-avatar="slime" aria-pressed="false">slime</button>
+    </div>
+    <button id="replay" type="button">세션 다시 보기</button>
+  </div>
+  <p class="hint">끌고, 던지고, 클릭해 보세요</p>
+</section>
+
+<section class="wrap block">
+  <h2>같이 작업해요</h2>
+  <p>당신의 작업에 맞춰 움직여요</p>
+  <div class="carousel" id="poses">
+    <button class="nav prev" type="button" aria-label="이전">‹</button>
+    <ul class="track" tabindex="0" aria-label="같이 작업해요"></ul>
+    <button class="nav next" type="button" aria-label="다음">›</button>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>친구랑 일해요</h2>
+  <p>서브에이전트는 작은 크리처들로 나와요</p>
+  <div class="scene" id="agents">
+    <ol class="mini-log" aria-live="off"></ol>
+    <div class="floor"></div>
+  </div>
+  <a class="more-link" href="details/#luciel">자세히 →</a>
+</section>
+
+<section class="wrap block">
+  <h2>같이 대화해요</h2>
+  <p>크리처마다 성격이 달라요</p>
+  <div class="scene talk" id="talk">
+    <div class="chat">
+      <div class="chat-head">대화</div>
+      <ol class="chat-list" aria-live="polite"></ol>
+      <form><input type="text" placeholder="펫에게 할 말" aria-label="펫에게 할 말" maxlength="80"><button type="submit">보내기</button></form>
+    </div>
+    <div class="talk-pet"><p class="answer" hidden></p></div>
+  </div>
+  <a class="more-link" href="details/#chat">자세히 →</a>
+</section>
+
+<section class="wrap block">
+  <h2>창을 찾아와요</h2>
+  <p>묻힌 창을 끌어오고, 클릭하면 터미널을 가져와요</p>
+  <div class="scene" id="fetch">
+    <div class="desk">
+      <div class="win slack" hidden><div class="wbar"><i></i>Slack</div><div class="wbody"><span></span><span></span><span></span></div></div>
+      <div class="win term"><div class="wbar"><i></i>claude — ~/shop</div><div class="wbody mono">&gt; _</div></div>
+      <div class="win browser"><div class="wbar"><i></i>Docs</div><div class="wbody"><span></span><span></span></div></div>
+      <div class="win editor"><div class="wbar"><i></i>auth.py</div><div class="wbody mono">def login():</div></div>
+      <div class="taskbar" aria-hidden="true"><span class="task slack">S</span><span class="task term">&gt;_</span><span class="task-clock">11:52</span></div>
+      <div class="carry" hidden aria-hidden="true">S</div>
+    </div>
+    <div class="fetch-actions"><button class="fetch-min" type="button">슬랙 꺼내줘</button><button class="fetch-drag" type="button">문서 창 끌어와줘</button></div>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>맘대로 꾸며봐요</h2>
+  <p>make 스킬로 맘대로 만들어봐요</p>
+  <div class="carousel" id="creatures">
+    <button class="nav prev" type="button" aria-label="이전">‹</button>
+    <ul class="track" tabindex="0" aria-label="맘대로 꾸며봐요"></ul>
+    <button class="nav next" type="button" aria-label="다음">›</button>
+  </div>
+  <div class="more-links"><a class="more-link" href="details/#settings">설정 →</a><a class="more-link" href="details/#make">직접 만들기 →</a></div>
+</section>
+
+<div class="wrap sep" role="separator"></div>
+<a class="to-details" href="details/" aria-label="자세히"><span class="arrow" aria-hidden="true">↓</span><span>자세히</span></a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/YeeDochi/Claudlet">GitHub</a>
+    <a href="https://github.com/YeeDochi/Claudlet/blob/master/README.ko.md">README</a>
+    <a href="https://github.com/YeeDochi/Claudlet/blob/master/docs/usage.ko.md">사용법</a>
+    <a href="https://github.com/YeeDochi/Claudlet/blob/master/docs/platform.ko.md">플랫폼 지원</a>
+    <a href="https://github.com/YeeDochi/Claudlet/releases/latest">릴리스</a>
+    <a href="https://pypi.org/project/claudlet/">PyPI</a>
+    <span>아트 CC0</span>
+  </div>
+</footer>
+<script type="module" src="../assets/site.js"></script>
+<script type="module" src="../assets/theme.js"></script>
+</body>
+</html>

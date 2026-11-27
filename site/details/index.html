@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claudlet — inside</title>
+<meta name="description" content="The settings screen, the chat window, and how to make your own creature.">
+<link rel="canonical" href="https://yeedochi.github.io/Claudlet/details/">
+<link rel="alternate" hreflang="en" href="https://yeedochi.github.io/Claudlet/details/">
+<link rel="alternate" hreflang="ko" href="https://yeedochi.github.io/Claudlet/ko/details/">
+<meta property="og:title" content="claudlet — inside">
+<meta property="og:description" content="The settings screen, the chat window, and how to make your own creature.">
+<meta property="og:image" content="https://yeedochi.github.io/Claudlet/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body data-base=".." data-lang="en">
+<header class="wrap top">
+  <a class="wordmark" href="../">claudlet</a>
+  <nav>
+    <a href="../">← Back</a>
+    <a href="../ko/details/" lang="ko">한국어</a>
+  </nav>
+</header>
+<main>
+<section class="wrap block" id="settings">
+  <h2>Settings</h2>
+  <p>The app's real settings screen (nothing is saved)</p>
+  <iframe class="settings-frame" src="settings-en.html" title="Settings" loading="lazy"></iframe>
+</section>
+
+<section class="wrap block" id="chat">
+  <h2>Chat window</h2>
+  
+  <div class="chat-detail">
+    <div class="qt-chat" id="chatwin" data-stages="Shy|Warming up|Friend|Best friend">
+      <div class="qc-head">
+        <span class="qc-face"></span><b class="qc-who"></b><span class="qc-what"></span>
+        <span class="qc-sp"></span>
+        <button type="button" class="qc-icon qc-gear" tabindex="-1" aria-hidden="true">⚙</button>
+        <button type="button" class="qc-icon qc-eye" aria-pressed="false" title="👁">👁</button>
+        <button type="button" class="qc-icon" tabindex="-1" aria-hidden="true">✕</button>
+      </div>
+      <ul class="qc-menu" hidden><li>Pointer: default</li><li>Pointer: image</li><li>Answer bubble: when chat is closed</li><li>Answer bubble: always</li></ul>
+      <div class="qc-love"><span class="qc-love-l"></span><span class="qc-gauge"><i></i></span><span class="qc-what qc-pts"></span></div>
+      <div class="qc-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="pet">With the pet</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="session">Session activity</button>
+      </div>
+      <ol class="qc-log" aria-live="polite"></ol>
+      <ol class="qc-session" hidden></ol>
+      <div class="qc-chips"><span class="qc-chip">🎯 Konsole about <span aria-hidden="true">✕</span></span></div>
+      <form class="qc-bar"><span class="qc-point" aria-hidden="true">🎯</span><input type="text" placeholder="Say something · Enter sends it right away" aria-label="Say something · Enter sends it right away" maxlength="80"><button type="submit" class="qc-send" aria-label="send">➤</button></form>
+    </div>
+    <div class="tour-col"><p class="tour-hint">Tap whatever you're curious about</p><div class="chat-tour" id="chat-tour"></div></div>
+  </div>
+</section>
+
+<section class="wrap block" id="make">
+  <h2>Make your own</h2>
+  
+  <div class="scene maker" id="maker">
+    <div class="mk-term"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>claude — ~</span></div><ol class="mk-lines" aria-live="polite"></ol></div>
+    <div class="mk-stage"></div>
+  </div>
+  <div class="show-actions" id="mk-prompts"></div>
+</section>
+
+<section class="wrap block" id="luciel">
+  <h2>You can go this far</h2>
+  <p>Made from character sheets</p>
+  
+  <div class="scene showcase" id="showcase"><div class="floor"></div><span class="show-label"></span></div>
+  <div class="show-actions" id="show-actions"></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/YeeDochi/Claudlet">GitHub</a><a href="https://github.com/YeeDochi/Claudlet/blob/master/src/claudlet/skill/creature-authoring.md">creature-authoring.md</a></div></footer>
+<script type="module" src="../assets/site.js"></script>
+<script type="module" src="../assets/theme.js"></script>
+</body>
+</html>

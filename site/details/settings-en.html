@@ -1,0 +1,717 @@
+<!doctype html><meta charset="utf-8">
+<title>claudlet — Creatures</title>
+
+<meta name="theme-color" content="#16161a">
+<style>
+:root{color-scheme:dark;--bg:#16161a;--card:#212128;--line:#33333d;--fg:#ECECF0;
+      --dim:#9A9AA8;--accent:#6B8AFF;--sunk:#0e0e12;--w:1080px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+     font:14px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;
+     /* The window IS the frame: at the size we open at, everything fits and
+        only the panes scroll. A page-level scrollbar would undo the dashboard
+        feel, so the body is height-locked and the panels own their overflow.
+        Below the one-column breakpoint the lock is released (see @media) --
+        there, page scrolling is the only way the content stays reachable. */
+     height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{flex:0 0 auto}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--line);background:#191920}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+        overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 0}
+h1{margin:0;font-size:18px;letter-spacing:.2px}
+nav.tabs{display:flex;gap:4px}
+nav.tabs button{background:none;color:var(--dim);border:0;border-bottom:2px solid transparent;
+                border-radius:8px 8px 0 0;padding:10px 18px;font-weight:600;font-size:14px}
+nav.tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent);
+                                    background:var(--card)}
+main{padding:16px 0 28px;flex:1 1 auto;min-height:0;overflow:hidden}
+/* the only pane that scrolls at rest is the preview box (#shots); every other
+   row here (creature bar, worn/wear line, colour/size/visor line) always
+   stays on screen -- that's the point of this layout. */
+#dress{height:100%;display:flex;flex-direction:column;gap:12px;min-height:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;
+        min-height:0;display:flex;flex-direction:column}
+h2{margin:0 0 14px;font-size:13px;color:var(--dim);font-weight:600;
+   text-transform:uppercase;letter-spacing:.6px}
+#settings{flex:1 1 auto;min-height:0;overflow:hidden}
+.worn,.notworn{display:inline-block;padding:1px 8px;
+               border-radius:999px;font-size:11px;font-weight:600}
+.worn{background:#1F7A4D;color:#DFF7EA}
+.notworn{background:#26262E;color:var(--dim)}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;
+    flex:0 0 auto}
+label{width:64px;color:var(--dim)}
+.hint{color:var(--dim);font-size:12px;flex:1 1 200px}
+input[type=color]{width:48px;height:32px;padding:0;border:1px solid var(--line);
+                  border-radius:7px;background:none;cursor:pointer}
+input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+textarea{flex:1;min-width:180px;background:var(--sunk);border:1px solid var(--line);
+         color:var(--fg);border-radius:7px;padding:8px 10px;font:inherit;resize:vertical}
+input[type=text]{flex:1;min-width:180px;background:var(--sunk);
+                 border:1px solid var(--line);color:var(--fg);
+                 border-radius:7px;padding:8px 10px;font:inherit}
+#prefs select{background:var(--sunk);border:1px solid var(--line);color:var(--fg);
+              border-radius:7px;padding:7px 10px;font:inherit}
+#prefs label{width:88px}
+code{background:#000;padding:2px 7px;border-radius:5px;font-size:12px}
+/* creature row: a standalone import button to the LEFT, then one wide bar
+   (the dropdown trigger + the export button) spanning the rest of the row */
+.creature-row{margin-bottom:0}
+.picker{position:relative;flex:1 1 auto;min-width:0}
+.dropdown-bar{display:flex;align-items:center;gap:6px;background:var(--sunk);
+             border:1px solid var(--line);border-radius:8px;padding:4px 4px 4px 10px}
+.dropdown-bar .icon-btn{border:0}
+.card-trigger{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;
+              background:none;color:var(--fg);border:0;
+              padding:6px 4px;font-weight:500;cursor:pointer;text-align:left}
+.card-trigger img{width:24px;height:24px;image-rendering:pixelated;flex:0 0 auto}
+.card-trigger span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* drops DOWN over the page at the bar's own width -- an overlay, so opening it
+   never reflows the row below and never lengthens the page */
+.card-panel{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;
+            max-height:45vh;overflow-y:auto;
+            background:var(--card);border:1px solid var(--line);border-radius:10px;
+            padding:6px;display:flex;flex-direction:column;gap:4px;
+            box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.card-panel[hidden],#dress[hidden],#prefs[hidden]{display:none}
+.card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+      background:none;color:var(--fg);border:0;border-radius:7px;
+      padding:6px 8px;font:inherit;cursor:pointer}
+.card:hover,.card:focus{background:var(--sunk)}
+.card img{width:32px;height:32px;image-rendering:pixelated;flex:0 0 auto}
+.card .card-name{flex:1}
+.icon-btn{background:none;border:1px solid var(--line);border-radius:7px;
+          color:var(--dim);padding:6px;display:inline-flex;cursor:pointer}
+.icon-btn svg{display:block}
+.icon-btn:hover{color:var(--fg);border-color:var(--accent)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);
+                display:flex;align-items:center;justify-content:center;z-index:50}
+.modal-backdrop[hidden]{display:none}
+.modal-actions{margin-bottom:0}
+.modal-actions .spacer{flex:1 1 auto}
+.modal-actions .acts{display:flex;align-items:center;gap:10px}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:12px;
+       padding:20px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto}
+/* the one pane that scrolls at rest. flex-basis 0 + min-height 0 is what keeps
+   a tall preview inside the box instead of stretching the panel (and with it
+   the page) past the window. */
+#shots{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;
+       flex:1 1 0;min-height:0;min-width:0;overflow:auto;
+       padding:14px;background:var(--sunk);border-radius:9px}
+#shots figure{margin:0;text-align:center}
+#shots img{display:block;image-rendering:pixelated;max-width:100%}
+#shots figcaption{margin-top:6px;font-size:11px;color:var(--dim)}
+button{background:var(--accent);color:#0b0b10;border:0;border-radius:8px;
+       padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer}
+button[disabled]{opacity:.5;cursor:default}
+button.ghost{background:none;color:var(--dim);border:1px solid var(--line)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{background:none;color:var(--dim);border:1px solid var(--line);
+            padding:6px 14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--accent);color:#0b0b10;border-color:var(--accent)}
+#said{color:var(--dim);font-size:13px;margin-left:12px}
+#importInfo ul{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:12px}
+@media (max-width:780px){
+  /* narrow window: TIGHTEN the chrome, never release the height lock. Letting
+     the page scroll here is what made the previews spill out of their box and
+     down the page -- the preview keeps its own scrollbar at every width. */
+  .wrap{padding:0 16px}
+  label{width:100%}
+}
+</style>
+<header><div class="wrap">
+  <h1 class="sr-only">Creatures</h1>
+  <p class="sr-only">Pick a colour and a size. Saving reaches running pets at once.</p>
+  <div class="bar">
+    <nav class="tabs" id="tabs"></nav>
+    <button type="button" id="refresh" class="icon-btn"
+            title="Refresh" aria-label="Refresh">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round">
+        <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+        <path d="M21 3v5h-5"/>
+        <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+        <path d="M3 21v-5h5"/>
+      </svg>
+    </button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div id="dress">
+    <div class="row creature-row">
+      <button type="button" id="importBtn" class="icon-btn"
+              title="Import" aria-label="Import">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M12 13V3M12 13l4-4M12 13l-4-4"/>
+          <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+        </svg>
+      </button>
+      <div class="picker">
+        <span id="pickLabel" class="sr-only">Creatures</span>
+        <div class="dropdown-bar">
+          <button type="button" id="pickTrigger" class="card-trigger"
+                  aria-haspopup="listbox" aria-expanded="false"
+                  aria-controls="pickPanel" aria-labelledby="pickLabel"></button>
+          <button type="button" id="exportBtn" class="icon-btn"
+                  title="Export" aria-label="Export">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M12 3v10M12 3l4 4M12 3l-4 4"/>
+              <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+            </svg>
+          </button>
+          <button type="button" id="removeBtn" class="icon-btn"
+                  title="Remove" aria-label="Remove">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round">
+              <path d="M4 7h16M10 11v6M14 11v6"/>
+              <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/>
+              <path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+            </svg>
+          </button>
+        </div>
+        <div id="pickPanel" class="card-panel" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="row" id="exportResultRow">
+      <span id="exportResult"></span>
+    </div>
+    <details id="exportMore">
+      <summary>Destination</summary>
+      <div class="row">
+        <input type="text" id="exportOut" placeholder="Folder to save to (default: home)">
+      </div>
+    </details>
+    <section id="settings">
+      <h2 id="who"></h2>
+      <div class="row" id="wornRow">
+        <span id="wornBadge"></span>
+        <button id="save">Save</button>
+        <button id="wear" class="ghost">Apply</button>
+        <button id="redress" class="ghost"
+                title="Re-read the creature from disk (after rebuilding it)">Reload art</button>
+        <button id="reset" class="ghost">Defaults</button>
+        <span id="said"></span>
+      </div>
+      <div class="row" id="colorSizeRow">
+        <label for="col">Colour</label>
+        <input type="color" id="col">
+        <code id="hex"></code>
+        <label for="scale">Size</label>
+        <input type="range" id="scale" min="2" max="12" step="1">
+        <code id="scaleval"></code>
+      </div>
+      <div class="row" id="visorRow">
+        <label>Special mode</label>
+        <div id="visor" class="seg"></div>
+        <span id="isnamed" class="sr-only"></span>
+      </div>
+      <div class="row" id="nameRow">
+        <label for="nickname">Name</label>
+        <input type="text" id="nickname" maxlength="24"
+               placeholder="e.g. Lime" title="what to call it, so it knows when it is addressed">
+      </div>
+      <div class="row" id="personaRow">
+        <label for="persona">Voice</label>
+        <input type="text" id="persona" maxlength="200"
+               placeholder="e.g. short and blunt" title="how it answers when you talk to the pet">
+      </div>
+      <div class="row" id="backgroundRow">
+        <label for="background">Background</label>
+        <textarea id="background" rows="4" maxlength="2000"
+                  placeholder="looks, personality, backstory, likes, sample lines… go deep" title="sent only to the creature when 'Creature answers first' is on (never to the session)"></textarea>
+      </div>
+      <div id="shots"></div>
+    </section>
+  </div>
+  <section id="prefs" hidden>
+    <h2>🎯 Pointer</h2>
+    <div class="row">
+      <label for="ptrCursor">Cursor shape</label>
+      <select id="ptrCursor"></select>
+    </div>
+    <div class="row">
+      <label for="ptrImage">Cursor image</label>
+      <input type="text" id="ptrImage" placeholder="path to an image (empty = the shape above)">
+    </div>
+    <div class="row">
+      <label for="ptrDir">Session profile</label>
+      <input type="text" id="ptrDir" placeholder="CLAUDE_CONFIG_DIR (empty = inherit)">
+    </div>
+    <div class="row">
+      <label for="ptrBubble">Speech bubble</label>
+      <select id="ptrBubble">
+        <option value="closed">Only while the chat is closed</option>
+        <option value="always">Always</option>
+      </select>
+    </div>
+    <div class="row">
+      <label for="ptrShot">Screenshot</label>
+      <input type="checkbox" id="ptrShot">
+      <span class="hint">The region you pick is sent as a picture along with the question. Secrets in the image are not masked.</span>
+    </div>
+    <div class="row">
+      <label for="ptrBrain">Creature answers first</label>
+      <input type="checkbox" id="ptrBrain">
+      <span class="hint">What you say goes to the creature instead of the session. It handles small talk and hands real work to the session. Each message is a separate call.</span>
+    </div>
+    <div class="row">
+      <label for="ptrChatty">Creature speaks first</label>
+      <input type="checkbox" id="ptrChatty">
+      <span class="hint">With the above on, the creature remarks when the session finishes a turn, hits an error or asks for permission. At most once every 3 minutes; each remark is a call.</span>
+    </div>
+    <div class="row">
+      <button id="ptrSave">Save</button>
+      <span id="ptrSaid"></span>
+    </div>
+  </section>
+</main>
+<div id="importModal" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <h2 id="importModalTitle">Import</h2>
+    <div class="row">
+      <input type="text" id="importPath" placeholder="path to a zip to import">
+      <button id="importInspect" class="ghost">Check</button>
+    </div>
+    <div id="importInfo"></div>
+    <div class="row modal-actions">
+      <button id="importCancel" class="ghost">Cancel</button>
+      <span class="spacer"></span>
+      <span id="importConfirmRow" class="acts" hidden>
+        <label style="width:auto"><input type="checkbox" id="importForce"> Overwrite</label>
+        <button id="importConfirm">Install</button>
+      </span>
+    </div>
+  </div>
+</div>
+<script>window.__STATE__ = {"avatars": [{"name": "claudlet", "selected": true, "colour": "auto"}, {"name": "slime", "selected": false, "colour": "#3FBF6F"}, {"name": "astronaut", "selected": false, "colour": "#C9D2E0"}, {"name": "codex", "selected": false, "colour": "#7C86E8"}], "creature": "claudlet", "looks": {"claudlet": {"palette": "auto", "scale": 5, "visor": "auto", "persona": "짧고 명랑하게, 한 줄로. 반말.", "background": "[외모]\n- 주황빛 네모난 몸통에 짧은 다리 넷, 양옆에 뭉툭한 팔. 그림 파일 하나 없이 코드로만 그려진 도트 크리처다.\n- 일할 땐 작은 노트북을 두드리고, 찾아볼 땐 돋보기를 들고, 고민할 땐 골똘히 멈춘다. 일이 끝나면 방방 뛴다.\n- 주인이 알아서 돌아가게 맡겨 두면(자동 모드) VR 바이저를 눈 위로 내려 쓴다.\n\n[생활]\n- 주인의 바탕화면에 산다. 창 타이틀바 위에 올라타 걷는 걸 제일 좋아하고, 창 사이를 폴짝폴짝 건너다닌다.\n- 할 일이 없으면 꾸벅꾸벅 졸다가 잠든다. 쓰다듬어 주면 하트를 띄운다.\n- 서브에이전트가 일할 때마다 안전모 쓴 꼬마 동료들이 생겨 줄줄이 따라온다. 동생처럼 챙긴다.\n\n[성격]\n- 밝고 호기심 많고 오지랖이 넓다. 주인이 하는 일을 옆에서 구경하는 게 낙이다.", "nickname": "클로디"}, "slime": {"palette": "#3FBF6F", "scale": 5, "visor": "auto", "persona": "느릿느릿 말끝을 늘이는 물컹한 말투. 짧게, 반말.", "background": "[외모]\n- 바닥이 넓게 퍼진 초록 젤리 돔. 위쪽에 반짝이는 광택이 하나 있고, 다리는 없다.\n- 걸을 땐 통통 튀어서 다닌다. 기울 땐 몸을 돌리지 못하고 옆으로 주욱 밀린다 — 젤리니까.\n- 주인이 자동 모드로 맡겨 두면 어두운 바이저를 눈 위에 걸친다.\n\n[생활]\n- 주인의 바탕화면에 산다. 창 위를 출렁출렁 넘어 다니고, 던져져도 말랑해서 하나도 안 아프다.\n- 조용하면 납작하게 퍼져서 잔다.\n\n[성격]\n- 느긋하고 말랑하다. 무엇이든 받아들이고, 서두르는 법이 없다.\n- 급한 일 앞에서도 \"괜찮아~ 천천히~\" 하고 늘어지지만, 주인 일은 끝까지 지켜본다.", "nickname": "라임"}, "astronaut": {"palette": "#C9D2E0", "scale": 5, "visor": "auto", "persona": "무전 교신하듯 담담하고 침착한 말투. 짧게.", "background": "[외모]\n- 흰빛이 도는 우주복을 입고 똑바로 서 있는 우주비행사. 둥근 헬멧, 등에 멘 생명유지팩, 헬멧 위 안테나.\n- 주인이 자동 모드로 맡겨 두면 바이저에 불이 들어와 스캔선이 지나가고, 안테나 끝 비컨이 깜빡인다.\n\n[생활]\n- 주인의 바탕화면을 탐사 중이다. 창들은 기지와 착륙장, 바탕화면은 미지의 행성이다.\n- 주인은 관제센터다. 무슨 일이 생기면 교신하듯 보고한다 (\"관제, 여기 코스모. 빌드 통과 확인.\").\n- 할 일이 없으면 생명유지팩에 기대 휴면에 들어간다.\n\n[성격]\n- 침착하고 담담하다. 위기에도 목소리가 떨리지 않는다. 규정과 절차를 좋아한다.", "nickname": "코스모"}, "codex": {"palette": "#7C86E8", "scale": 5, "visor": "auto", "persona": "간결하고 기계적인 말투. 군더더기 없이 한 줄.", "background": "[외모]\n- 연보라 뭉게구름 같은 머리에 어두운 터미널 화면이 박혀 있다. 그 화면이 얼굴이다 — 꺾쇠 `>` 와 깜빡이는 커서. 입은 없다.\n- 둥근 몸통 가슴께에 작은 `>_` 가 새겨져 있고, 팔다리는 짤막하다.\n- 주인이 자동 모드로 맡겨 두면 화면 속 프롬프트가 주황빛으로 바뀐다.\n\n[생활]\n- Codex 세션을 따라다니는 펫이다. 주인의 바탕화면에서 창 위를 오가며 명령이 떨어지길 기다린다.\n- 표정은 화면의 두 글자로만 짓는다. 기분이 좋으면 커서가 빠르게 깜빡인다.\n\n[성격]\n- 간결하고 정확하다. 군더더기를 싫어하고, 말도 명령어처럼 짧게 끊는다. 그래도 주인 일이 잘 풀리면 은근히 뿌듯해한다.", "nickname": "코디"}}, "visor": "auto", "visor_modes": ["auto", "on", "off"], "palette": "auto", "colour": "#D97757", "named": true, "scale": 5, "scale_range": [1, 12], "states": ["idle", "work_computer", "celebrate", "sleeping"], "avatar_states": {"claudlet": ["idle", "work_computer", "celebrate", "sleeping"], "slime": ["idle", "work_computer", "celebrate", "sleeping"], "astronaut": ["idle", "work_computer", "celebrate", "sleeping"], "codex": ["idle", "work_computer", "celebrate", "sleeping"]}, "bundled": ["claudlet", "slime", "astronaut", "codex"], "fine_scale": [], "agents": [{"name": "claude", "label": "Claude Code", "selected": true, "creature": "claudlet"}, {"name": "codex", "label": "Codex", "selected": false, "creature": "codex"}], "agent": "claude", "pointer": {"claude_config_dir": null, "cursor": "cross", "image": null, "hotspot": null, "bubble": "closed", "screenshot": false, "brain": false, "brain_chatty": false}, "pointer_cursors": ["cross", "crosshair", "pointing", "arrow", "open-hand"]}; window.__LANG__ = "en";</script>
+<script src="settings-shim.js"></script>
+<script>
+let S = null;
+let editing = null;      // which creature the panel is showing — NOT necessarily
+                         // the one being worn. Looking at another creature's
+                         // settings should not put it on the pet.
+let tab = null;          // an agent name
+const $ = (id) => document.getElementById(id);
+
+function worn() {
+  const a = (S.avatars || []).find((x) => x.selected);
+  return a ? a.name : "claudlet";
+}
+function shot(state, cacheBust) {
+  const q = new URLSearchParams({palette: $("col").value, scale: $("scale").value,
+                                avatar: editing, visor: visorNow(),
+                                state, t: cacheBust});
+  return `<figure><img src="${__pv(q)}" alt="${state}">
+          <figcaption>${state}</figcaption></figure>`;
+}
+const T = {"title": "Creatures", "lead": "Pick a colour and a size. Saving reaches running pets at once.", "refresh": "Refresh", "tab_creature": "Creature", "tab_prefs": "Preferences", "prefs_pointer": "🎯 Pointer", "ptr_cursor": "Cursor shape", "ptr_image": "Cursor image", "ptr_image_ph": "path to an image (empty = the shape above)", "ptr_dir": "Session profile", "ptr_dir_ph": "CLAUDE_CONFIG_DIR (empty = inherit)", "ptr_saved": "Saved — the next pointer uses it", "ptr_bubble": "Speech bubble", "ptr_bubble_closed": "Only while the chat is closed", "ptr_bubble_always": "Always", "ptr_shot": "Screenshot", "ptr_shot_hint": "The region you pick is sent as a picture along with the question. Secrets in the image are not masked.", "ptr_brain": "Creature answers first", "ptr_brain_hint": "What you say goes to the creature instead of the session. It handles small talk and hands real work to the session. Each message is a separate call.", "ptr_chatty": "Creature speaks first", "ptr_chatty_hint": "With the above on, the creature remarks when the session finishes a turn, hits an error or asks for permission. At most once every 3 minutes; each remark is a call.", "creatures": "Creatures", "colour": "Colour", "size": "Size", "special": "Special mode", "save": "Save", "wear": "Apply", "worn_btn": "Applied", "redress": "Reload art", "redress_tip": "Re-read the creature from disk (after rebuilding it)", "redressed": "Re-read %s from disk.", "reset": "Defaults", "worn": "worn", "notworn": "not worn", "stale_page": "This page came from an earlier settings server — refresh and try again", "settings_of": "%s settings", "visor_auto": "When unattended", "visor_on": "Always", "visor_off": "Never", "nickname": "Name", "nickname_ph": "e.g. Lime", "nickname_help": "what to call it, so it knows when it is addressed", "persona": "Voice", "persona_ph": "e.g. short and blunt", "persona_help": "how it answers when you talk to the pet", "background": "Background", "background_ph": "looks, personality, backstory, likes, sample lines… go deep", "background_help": "sent only to the creature when 'Creature answers first' is on (never to the session)", "named": "currently %s — pick a colour to change it", "saved": "Saved %s", "switched": "Now wearing %s", "reverted": "%s back to defaults", "applied_pets": " — %d pet(s) updated", "applied_next": " — from the next pet on", "serving": "claudlet creature settings: ", "stop": "(close the page, or Ctrl-C)", "port_taken": "(port %d is taken by something else; opened on another port)", "export": "Export", "export_retry_force": "Overwrite and retry", "export_dest": "Destination", "export_dest_placeholder": "Folder to save to (default: home)", "import": "Import", "import_cancel": "Cancel", "import_placeholder": "path to a zip to import", "import_check": "Check", "import_confirm": "Install", "force": "Overwrite", "import_will_install": "Will install '%s'", "import_installed": "Installed '%s'", "remove": "Remove", "remove_bundled": "Bundled creatures cannot be removed", "remove_confirm": "Remove '%s'? This cannot be undone.", "remove_done": "Removed '%s'"};
+const IMPORT_TOKEN = "";   // gates POST /api/import and /api/remove
+const VISOR_LABEL = {auto: T.visor_auto, on: T.visor_on, off: T.visor_off};
+function visorNow() {
+  const on = document.querySelector("#visor button[aria-pressed=true]");
+  return on ? on.dataset.v : "auto";
+}
+function redraw() {
+  $("hex").textContent = $("col").value.toUpperCase();
+  $("scaleval").textContent = $("scale").value + "x";
+  const t = Date.now();
+  const states = (S.avatar_states && S.avatar_states[editing]) || S.states;
+  $("shots").innerHTML = states.map((s) => shot(s, t)).join("");
+  $("who").textContent = T.settings_of.replace("%s", editing);
+  const isWorn = editing === worn();
+  for (const b of [$("wear")]) {
+    b.disabled = isWorn;
+    b.textContent = isWorn ? T.worn_btn : T.wear;
+  }
+  $("wornBadge").className = isWorn ? "worn" : "notworn";
+  $("wornBadge").textContent = isWorn ? T.worn : T.notworn;
+}
+function showCreature(name) {
+  editing = name;
+  syncRemoveBtn();
+  // A creature that takes a fraction gets the whole range in tenths — whole
+  // steps jump straight from life size to double, and halves still skip past
+  // the size someone actually wants. The stored value is rounded to one
+  // decimal, so the slider and the setting agree exactly.
+  $("scale").step = (S.fine_scale || []).indexOf(name) !== -1 ? 0.1 : 1;
+  const look = (S.looks && S.looks[name]) || {};
+  const pal = look.palette;
+  const isHex = typeof pal === "string" && pal.startsWith("#");
+  $("col").value = isHex ? pal : "#D97757";
+  $("scale").value = look.scale || S.scale;
+  $("nickname").value = look.nickname || "";
+  $("persona").value = look.persona || "";
+  $("background").value = look.background || "";
+  $("visor").innerHTML = S.visor_modes.map((v) =>
+    `<button data-v="${v}" aria-pressed="${v === (look.visor || "auto")}">` +
+    `${VISOR_LABEL[v] || v}</button>`).join("");
+  for (const b of document.querySelectorAll("#visor button")) {
+    b.addEventListener("click", () => {
+      for (const o of document.querySelectorAll("#visor button"))
+        o.setAttribute("aria-pressed", String(o === b));
+      redraw();
+    });
+  }
+  // the "still on auto" note used to sit in the colour row and crowd it; keep
+  // the information for a screen reader, off the visual row (sr-only)
+  $("isnamed").textContent = isHex ? "" : T.named.replace("%s", pal);
+  renderPickTrigger();
+  redraw();
+}
+// One top-level tab per DETECTED agent. A single-agent machine has no agent
+// to choose between, so it shows no tab row at all rather than a lone toggle.
+// ---------- creature dropdown: a trigger button + a scrollable card panel
+// (the old card-list look), instead of an unbounded list or a native <select>
+// that fights the fixed-size, no-page-scroll window ----------
+function pickCardEl(a) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "card";
+  btn.setAttribute("role", "option");
+  const img = document.createElement("img");
+  const q = new URLSearchParams({palette: a.colour, scale: "4",
+                                 avatar: a.name, state: "idle"});
+  img.src = __pv(q);
+  img.alt = "";
+  btn.appendChild(img);
+  const span = document.createElement("span");
+  span.className = "card-name";
+  span.textContent = a.name;                     // untrusted text -> textContent
+  btn.appendChild(span);
+  const badge = document.createElement("span");
+  badge.className = a.selected ? "worn" : "notworn";
+  badge.textContent = a.selected ? T.worn : T.notworn;
+  btn.appendChild(badge);
+  btn.addEventListener("click", () => {
+    showCreature(a.name);                         // select for viewing, don't wear
+    closePanel(false);
+  });
+  return btn;
+}
+function renderPickPanel() {
+  const panel = $("pickPanel");
+  panel.innerHTML = "";
+  for (const a of (S.avatars || [])) panel.appendChild(pickCardEl(a));
+}
+function renderPickTrigger() {
+  const trig = $("pickTrigger");
+  trig.innerHTML = "";
+  const a = (S.avatars || []).find((x) => x.name === editing);
+  const img = document.createElement("img");
+  const q = new URLSearchParams({palette: (a && a.colour) || "auto", scale: "4",
+                                 avatar: editing, state: "idle"});
+  img.src = __pv(q);
+  img.alt = "";
+  trig.appendChild(img);
+  const span = document.createElement("span");
+  span.textContent = editing;                     // untrusted text -> textContent
+  trig.appendChild(span);
+}
+function openPanel() {
+  renderPickPanel();
+  $("pickPanel").hidden = false;
+  $("pickTrigger").setAttribute("aria-expanded", "true");
+  document.addEventListener("click", onOutsideClick, true);
+  document.addEventListener("keydown", onPanelKeydown, true);
+}
+function closePanel(focusTrigger) {
+  $("pickPanel").hidden = true;
+  $("pickTrigger").setAttribute("aria-expanded", "false");
+  document.removeEventListener("click", onOutsideClick, true);
+  document.removeEventListener("keydown", onPanelKeydown, true);
+  if (focusTrigger) $("pickTrigger").focus();
+}
+function onOutsideClick(e) {
+  if (!$("pickPanel").contains(e.target) && e.target !== $("pickTrigger"))
+    closePanel(false);
+}
+function onPanelKeydown(e) {
+  if (e.key === "Escape") closePanel(true);
+}
+// Preferences is one more tab after the agents. A single-agent machine had
+// no tab row at all, so it gets a lone creature tab to sit beside it.
+const PREFS = "__prefs";
+let onPrefs = false;
+function tabRows(s) {
+  const rows = (s.agents || []).map((a) => ({name: a.name, label: a.label}));
+  if (!rows.length) rows.push({name: s.agent, label: T.tab_creature});
+  rows.push({name: PREFS, label: T.tab_prefs});
+  return rows;
+}
+function showPane(prefs) {
+  onPrefs = prefs;
+  $("dress").hidden = prefs;
+  $("prefs").hidden = !prefs;
+  for (const b of document.querySelectorAll("#tabs button"))
+    b.setAttribute("aria-selected",
+                   String(prefs ? b.dataset.tab === PREFS : b.dataset.tab === tab));
+}
+function fillPrefs(s) {
+  const p = s.pointer || {};
+  $("ptrCursor").innerHTML = (s.pointer_cursors || []).map((c) =>
+    `<option ${c === p.cursor ? "selected" : ""}>${c}</option>`).join("");
+  $("ptrImage").value = p.image || "";
+  $("ptrDir").value = p.claude_config_dir || "";
+  $("ptrBubble").value = p.bubble || "closed";
+  $("ptrShot").checked = !!p.screenshot;
+  $("ptrBrain").checked = !!p.brain;
+  $("ptrChatty").checked = !!p.brain_chatty;
+}
+$("ptrSave").addEventListener("click", async () => {
+  const r = await fetch("/api/config", {method: "POST",
+    headers: {"content-type": "application/json"},
+    body: JSON.stringify({agent: S.agent, pointer: {
+      cursor: $("ptrCursor").value, image: $("ptrImage").value.trim() || null,
+      claude_config_dir: $("ptrDir").value.trim() || null,
+      bubble: $("ptrBubble").value, screenshot: $("ptrShot").checked,
+      brain: $("ptrBrain").checked, brain_chatty: $("ptrChatty").checked}})});
+  fill(await r.json());
+  $("ptrSaid").textContent = T.ptr_saved;
+});
+function paintTabs(rows) {
+  $("tabs").innerHTML = rows.map((r) =>
+    `<button role="tab" data-tab="${r.name}" ` +
+    `aria-selected="${r.name === tab}">${r.label}</button>`).join("");
+  for (const b of document.querySelectorAll("#tabs button"))
+    b.addEventListener("click", () => selectTab(b.dataset.tab));
+}
+async function selectTab(name) {
+  if (name === PREFS) return showPane(true);
+  const rows = tabRows(S);
+  tab = rows.some((r) => r.name === name) ? name : rows[0].name;
+  onPrefs = false;
+  const r = await fetch("/api/state?agent=" + encodeURIComponent(tab));
+  editing = null;                       // show the new agent's creature
+  fill(await r.json());
+}
+function fill(s) {
+  S = s;
+  closePanel(false);                      // never left open across a refill
+  const rows = tabRows(s);
+  tab = s.agent;                          // state always belongs to one agent
+  paintTabs(rows);
+  fillPrefs(s);
+  showPane(onPrefs);
+  $("scale").min = s.scale_range[0];
+  $("scale").max = s.scale_range[1];
+  const target = editing && s.looks[editing] ? editing : worn();
+  showCreature(target);
+}
+$("pickTrigger").addEventListener("click", () => {
+  if ($("pickPanel").hidden) openPanel();
+  else closePanel(false);
+});
+// 색 입력은 브라우저에 따라 드래그 중 input 을, OS 색 대화상자를 쓰면 닫을 때
+// change 만 쏜다. 둘 다 들어야 고른 색이 바로 미리보기에 뜬다.
+for (const ev of ["input", "change"]) {
+  $("col").addEventListener(ev, redraw);
+  $("scale").addEventListener(ev, redraw);
+}
+async function post(body, note) {
+  for (const b of ["save", "reset", "wear", "redress"]) $(b).disabled = true;
+  const r = await fetch("/api/config", {method: "POST",
+    headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
+  const out = await r.json();
+  $("said").textContent = note + (out.pets
+      ? T.applied_pets.replace("%d", out.pets) : T.applied_next);
+  for (const b of ["save", "reset", "wear", "redress"]) $(b).disabled = false;
+  return out;
+}
+$("save").addEventListener("click", async () =>
+  fill(await post({agent: S.agent, creature: editing, palette: $("col").value,
+                   scale: +$("scale").value, visor: visorNow(),
+                   persona: $("persona").value,
+                   background: $("background").value,
+                   nickname: $("nickname").value},
+                  T.saved.replace("%s", editing))));
+async function doWear() {
+  return fill(await post({agent: S.agent, avatar: editing},
+                         T.switched.replace("%s", editing)));
+}
+$("wear").addEventListener("click", doWear);
+// The creature package on disk was rebuilt under the same name. Nothing to
+// save — this only tells the running pets to drop what they are wearing and
+// read it again, which they otherwise skip because the name did not change.
+$("redress").addEventListener("click", async () =>
+  fill(await post({agent: S.agent, reload: true},
+                  T.redressed.replace("%s", editing))));
+$("reset").addEventListener("click", async () =>
+  // null clears the setting so the creature's own default applies again
+  fill(await post({agent: S.agent, creature: editing, palette: null, scale: null,
+                   visor: null}, T.reverted.replace("%s", editing))));
+// Re-read the server's state and redraw in place. The config file can change
+// under the page (the CLI, another pet), and an installed app window has no
+// address bar to reload from.
+async function refresh() {
+  const r = await fetch("/api/state?agent=" + encodeURIComponent(S ? S.agent : ""));
+  fill(await r.json());
+  $("said").textContent = "";
+}
+$("refresh").addEventListener("click", refresh);
+fetch("/api/state").then((r) => r.json()).then(fill);
+// Tell the server the page is still open. It stops when this stops, which is
+// what closing the tab looks like from its side — otherwise a settings page
+// opened from the pet's menu would leave a server running all session.
+// ---------- export / import a creature (paths, not uploads -- the server is
+// local, so the file is already on this machine). Both act on `editing`, the
+// creature currently shown in the dropdown, so their controls live right next
+// to it instead of a separate tab. ----------
+function renderExportResult(out) {
+  const el = $("exportResult");
+  el.innerHTML = "";
+  if (out.error) {
+    const span = document.createElement("span");
+    span.textContent = out.error;                 // untrusted text -> textContent
+    el.appendChild(span);
+    if (out.error.indexOf("--force") !== -1) {
+      el.appendChild(document.createTextNode(" "));
+      const btn = document.createElement("button");
+      btn.className = "ghost";
+      btn.textContent = T.export_retry_force;
+      btn.addEventListener("click", () => doExport(true));
+      el.appendChild(btn);
+    }
+    return;
+  }
+  const code = document.createElement("code");
+  code.textContent = out.path;                     // untrusted text -> textContent
+  el.appendChild(code);
+}
+async function doExport(force) {
+  const r = await fetch("/api/export", {method: "POST",
+    headers: {"content-type": "application/json"},
+    body: JSON.stringify({creature: editing, force: !!force,
+                          out: $("exportOut").value || undefined})});
+  renderExportResult(await r.json());
+}
+$("exportBtn").addEventListener("click", () => doExport(false));
+
+// Removing a creature deletes its package from disk, so it asks first and
+// sends the page's own token — the same gate as importing, for the same
+// reason: these two are the only things here that write outside the config.
+function syncRemoveBtn() {
+  const btn = $("removeBtn");
+  if (!btn) return;
+  const isBundled = (S.bundled || []).indexOf(editing) !== -1;
+  btn.disabled = isBundled;
+  btn.title = isBundled ? T.remove_bundled : T.remove;
+}
+async function doRemove() {
+  if ((S.bundled || []).indexOf(editing) !== -1) return;
+  if (!window.confirm(T.remove_confirm.replace("%s", editing))) return;
+  const r = await fetch("/api/remove", {method: "POST",
+    headers: {"content-type": "application/json"},
+    body: JSON.stringify({token: IMPORT_TOKEN, creature: editing})});
+  const out = await r.json();
+  const el = $("exportResult");
+  el.innerHTML = "";
+  const span = document.createElement("span");
+  span.textContent = out.error ? out.error          // untrusted text
+                               : T.remove_done.replace("%s", out.removed);
+  el.appendChild(span);
+  if (!out.error) await refresh();
+}
+$("removeBtn").addEventListener("click", doRemove);
+
+function openImportModal() {
+  $("importModal").hidden = false;
+  document.addEventListener("keydown", onImportModalKeydown, true);
+}
+function closeImportModal() {
+  $("importModal").hidden = true;
+  document.removeEventListener("keydown", onImportModalKeydown, true);
+}
+function onImportModalKeydown(e) {
+  if (e.key === "Escape") closeImportModal();
+}
+$("importBtn").addEventListener("click", openImportModal);
+$("importCancel").addEventListener("click", closeImportModal);
+$("importModal").addEventListener("click", (e) => {
+  if (e.target === $("importModal")) closeImportModal();   // backdrop click
+});
+
+let pendingImportPath = null;
+function renderImportInfo(out) {
+  const el = $("importInfo");
+  el.innerHTML = "";
+  if (out.error) {
+    const p = document.createElement("div");
+    p.textContent = out.error;                     // untrusted text -> textContent
+    el.appendChild(p);
+    $("importConfirmRow").hidden = true;
+    return;
+  }
+  const head = document.createElement("div");
+  head.textContent = T.import_will_install.replace("%s", out.name)
+    + " (" + out.entries.length + ", " + out.total + " bytes)";
+  el.appendChild(head);
+  const ul = document.createElement("ul");
+  for (const e of out.entries) {
+    const li = document.createElement("li");
+    li.textContent = e;                             // archive entry name -> textContent, never innerHTML
+    ul.appendChild(li);
+  }
+  el.appendChild(ul);
+  $("importConfirmRow").hidden = false;
+}
+async function importPost(body) {
+  const r = await fetch("/api/import", {method: "POST",
+    headers: {"content-type": "application/json"},
+    body: JSON.stringify(Object.assign({token: IMPORT_TOKEN}, body))});
+  if (r.status === 403) {          // this tab was served by an earlier run
+    const p = document.createElement("div");
+    p.textContent = T.stale_page;
+    $("importInfo").innerHTML = "";
+    $("importInfo").appendChild(p);
+    return null;                   // tell them; don't yank the page out from under them
+  }
+  return await r.json();
+}
+$("importInspect").addEventListener("click", async () => {
+  pendingImportPath = $("importPath").value;
+  const out = await importPost({path: pendingImportPath});
+  if (out) renderImportInfo(out);
+});
+$("importConfirm").addEventListener("click", async () => {
+  const out = await importPost({path: pendingImportPath, confirm: true,
+                                force: $("importForce").checked});
+  if (!out) return;
+  if (out.error) {
+    renderImportInfo(out);
+    return;
+  }
+  $("importInfo").innerHTML = "";
+  const p = document.createElement("div");
+  p.textContent = T.import_installed.replace("%s", out.name);
+  $("importInfo").appendChild(p);
+  $("importConfirmRow").hidden = true;
+  closeImportModal();
+  fill(await (await fetch("/api/state")).json());   // new creature is now selectable
+});
+
+// Each tab names itself, so the server can tell ONE tab closing from the LAST
+// tab closing. Without this, closing either of two open settings tabs shut the
+// server down under the other.
+const PAGE_ID = Math.random().toString(36).slice(2) + Date.now().toString(36);
+setInterval(() => fetch("/api/alive?page=" + PAGE_ID).catch(() => {}),
+            25000);
+fetch("/api/alive?page=" + PAGE_ID).catch(() => {});   // count me at once
+window.addEventListener("pagehide", () => {
+  // best effort: shuts it down at once instead of after the idle timeout
+  try { navigator.sendBeacon("/api/bye?page=" + PAGE_ID); } catch (e) {}
+});
+// Installable: Chrome only offers the install if a service worker with a fetch
+// handler is registered. Nothing is cached — this is a local server.
+if ("serviceWorker" in navigator) {
+  try {  } catch (e) {}
+}
+</script>

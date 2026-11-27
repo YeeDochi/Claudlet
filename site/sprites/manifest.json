@@ -1,0 +1,957 @@
+{
+ "fps": 20,
+ "u": 5,
+ "langs": [
+  "en",
+  "ko"
+ ],
+ "avatars": {
+  "claudlet": {
+   "cell": [
+    116,
+    107
+   ],
+   "anchor_y": 86,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 24,
+     "file": "walk.png"
+    },
+    "work_search": {
+     "frames": 60,
+     "file": "work_search.png"
+    },
+    "work_computer": {
+     "frames": 60,
+     "file": "work_computer.png"
+    },
+    "thinking": {
+     "frames": 80,
+     "file": "thinking",
+     "text": true
+    },
+    "attention": {
+     "frames": 80,
+     "file": "attention",
+     "text": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "doze": {
+     "frames": 60,
+     "file": "doze",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "sleeping": {
+     "frames": 60,
+     "file": "sleeping",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "held": {
+     "frames": 20,
+     "file": "held.png"
+    },
+    "falling": {
+     "frames": 12,
+     "file": "falling.png"
+    },
+    "wave": {
+     "frames": 40,
+     "file": "wave.png"
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    },
+    "work_web": {
+     "frames": 60,
+     "file": "work_web.png"
+    },
+    "work_skill": {
+     "frames": 60,
+     "file": "work_skill.png"
+    },
+    "asking": {
+     "frames": 80,
+     "file": "asking",
+     "text": true
+    },
+    "error": {
+     "frames": 60,
+     "file": "error",
+     "text": true
+    },
+    "autopilot": {
+     "frames": 48,
+     "file": "autopilot.png"
+    },
+    "sing": {
+     "frames": 60,
+     "file": "sing.png"
+    },
+    "juggle": {
+     "frames": 60,
+     "file": "juggle.png"
+    },
+    "float": {
+     "frames": 60,
+     "file": "float.png"
+    },
+    "strain": {
+     "frames": 40,
+     "file": "strain.png"
+    },
+    "leap": {
+     "frames": 24,
+     "file": "leap.png"
+    },
+    "settle": {
+     "frames": 40,
+     "file": "settle.png"
+    }
+   },
+   "companions": {
+    "u": 3,
+    "hats": [
+     "cap",
+     "hardhat",
+     "beret"
+    ],
+    "sets": {
+     "cap": {
+      "cell": [
+       59,
+       51
+      ],
+      "anchor_y": 48
+     },
+     "hardhat": {
+      "cell": [
+       59,
+       50
+      ],
+      "anchor_y": 47
+     },
+     "beret": {
+      "cell": [
+       59,
+       50
+      ],
+      "anchor_y": 47
+     }
+    },
+    "states": {
+     "idle": {
+      "frames": 68,
+      "file": "idle.png"
+     },
+     "walk": {
+      "frames": 24,
+      "file": "walk.png"
+     },
+     "work_computer": {
+      "frames": 60,
+      "file": "work_computer.png"
+     },
+     "wave": {
+      "frames": 40,
+      "file": "wave.png"
+     }
+    }
+   }
+  },
+  "slime": {
+   "cell": [
+    114,
+    92
+   ],
+   "anchor_y": 75,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 24,
+     "file": "walk.png"
+    },
+    "work_search": {
+     "frames": 60,
+     "file": "work_search.png"
+    },
+    "work_computer": {
+     "frames": 60,
+     "file": "work_computer.png"
+    },
+    "thinking": {
+     "frames": 80,
+     "file": "thinking",
+     "text": true
+    },
+    "attention": {
+     "frames": 80,
+     "file": "attention",
+     "text": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "doze": {
+     "frames": 60,
+     "file": "doze",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "sleeping": {
+     "frames": 60,
+     "file": "sleeping",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "held": {
+     "frames": 20,
+     "file": "held.png"
+    },
+    "falling": {
+     "frames": 12,
+     "file": "falling.png"
+    },
+    "wave": {
+     "frames": 40,
+     "file": "wave.png"
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    },
+    "work_web": {
+     "frames": 60,
+     "file": "work_web.png"
+    },
+    "work_skill": {
+     "frames": 60,
+     "file": "work_skill.png"
+    },
+    "asking": {
+     "frames": 80,
+     "file": "asking",
+     "text": true
+    },
+    "error": {
+     "frames": 60,
+     "file": "error",
+     "text": true
+    },
+    "autopilot": {
+     "frames": 48,
+     "file": "autopilot.png"
+    },
+    "sing": {
+     "frames": 60,
+     "file": "sing.png"
+    },
+    "juggle": {
+     "frames": 60,
+     "file": "juggle.png"
+    },
+    "float": {
+     "frames": 60,
+     "file": "float.png"
+    },
+    "strain": {
+     "frames": 40,
+     "file": "strain.png"
+    },
+    "leap": {
+     "frames": 24,
+     "file": "leap.png"
+    },
+    "settle": {
+     "frames": 40,
+     "file": "settle.png"
+    }
+   },
+   "companions": {
+    "u": 3,
+    "hats": [
+     "cap",
+     "hardhat",
+     "beret"
+    ],
+    "sets": {
+     "cap": {
+      "cell": [
+       55,
+       44
+      ],
+      "anchor_y": 40
+     },
+     "hardhat": {
+      "cell": [
+       55,
+       44
+      ],
+      "anchor_y": 40
+     },
+     "beret": {
+      "cell": [
+       55,
+       44
+      ],
+      "anchor_y": 40
+     }
+    },
+    "states": {
+     "idle": {
+      "frames": 68,
+      "file": "idle.png"
+     },
+     "walk": {
+      "frames": 24,
+      "file": "walk.png"
+     },
+     "work_computer": {
+      "frames": 60,
+      "file": "work_computer.png"
+     },
+     "wave": {
+      "frames": 40,
+      "file": "wave.png"
+     }
+    }
+   }
+  },
+  "astronaut": {
+   "cell": [
+    114,
+    96
+   ],
+   "anchor_y": 79,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 24,
+     "file": "walk.png"
+    },
+    "work_search": {
+     "frames": 60,
+     "file": "work_search.png"
+    },
+    "work_computer": {
+     "frames": 60,
+     "file": "work_computer.png"
+    },
+    "thinking": {
+     "frames": 80,
+     "file": "thinking",
+     "text": true
+    },
+    "attention": {
+     "frames": 80,
+     "file": "attention",
+     "text": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "doze": {
+     "frames": 60,
+     "file": "doze",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "sleeping": {
+     "frames": 60,
+     "file": "sleeping",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "held": {
+     "frames": 20,
+     "file": "held.png"
+    },
+    "falling": {
+     "frames": 12,
+     "file": "falling.png"
+    },
+    "wave": {
+     "frames": 40,
+     "file": "wave.png"
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    },
+    "work_web": {
+     "frames": 60,
+     "file": "work_web.png"
+    },
+    "work_skill": {
+     "frames": 60,
+     "file": "work_skill.png"
+    },
+    "asking": {
+     "frames": 80,
+     "file": "asking",
+     "text": true
+    },
+    "error": {
+     "frames": 60,
+     "file": "error",
+     "text": true
+    },
+    "autopilot": {
+     "frames": 48,
+     "file": "autopilot.png"
+    },
+    "sing": {
+     "frames": 60,
+     "file": "sing.png"
+    },
+    "juggle": {
+     "frames": 60,
+     "file": "juggle.png"
+    },
+    "float": {
+     "frames": 60,
+     "file": "float.png"
+    },
+    "strain": {
+     "frames": 40,
+     "file": "strain.png"
+    },
+    "leap": {
+     "frames": 24,
+     "file": "leap.png"
+    },
+    "settle": {
+     "frames": 40,
+     "file": "settle.png"
+    }
+   },
+   "companions": {
+    "u": 3,
+    "hats": [
+     "cap",
+     "hardhat",
+     "beret"
+    ],
+    "sets": {
+     "cap": {
+      "cell": [
+       35,
+       43
+      ],
+      "anchor_y": 40
+     },
+     "hardhat": {
+      "cell": [
+       35,
+       43
+      ],
+      "anchor_y": 40
+     },
+     "beret": {
+      "cell": [
+       35,
+       43
+      ],
+      "anchor_y": 40
+     }
+    },
+    "states": {
+     "idle": {
+      "frames": 68,
+      "file": "idle.png"
+     },
+     "walk": {
+      "frames": 24,
+      "file": "walk.png"
+     },
+     "work_computer": {
+      "frames": 60,
+      "file": "work_computer.png"
+     },
+     "wave": {
+      "frames": 40,
+      "file": "wave.png"
+     }
+    }
+   }
+  },
+  "codex": {
+   "cell": [
+    114,
+    114
+   ],
+   "anchor_y": 101,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 24,
+     "file": "walk.png"
+    },
+    "work_search": {
+     "frames": 60,
+     "file": "work_search.png"
+    },
+    "work_computer": {
+     "frames": 60,
+     "file": "work_computer.png"
+    },
+    "thinking": {
+     "frames": 80,
+     "file": "thinking",
+     "text": true
+    },
+    "attention": {
+     "frames": 80,
+     "file": "attention",
+     "text": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "doze": {
+     "frames": 60,
+     "file": "doze",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "sleeping": {
+     "frames": 60,
+     "file": "sleeping",
+     "text": true,
+     "lang": false,
+     "step": 2
+    },
+    "held": {
+     "frames": 20,
+     "file": "held.png"
+    },
+    "falling": {
+     "frames": 12,
+     "file": "falling.png"
+    },
+    "wave": {
+     "frames": 40,
+     "file": "wave.png"
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    },
+    "work_web": {
+     "frames": 60,
+     "file": "work_web.png"
+    },
+    "work_skill": {
+     "frames": 60,
+     "file": "work_skill.png"
+    },
+    "asking": {
+     "frames": 80,
+     "file": "asking",
+     "text": true
+    },
+    "error": {
+     "frames": 60,
+     "file": "error",
+     "text": true
+    },
+    "autopilot": {
+     "frames": 48,
+     "file": "autopilot.png"
+    },
+    "sing": {
+     "frames": 60,
+     "file": "sing.png"
+    },
+    "juggle": {
+     "frames": 60,
+     "file": "juggle.png"
+    },
+    "float": {
+     "frames": 60,
+     "file": "float.png"
+    },
+    "strain": {
+     "frames": 40,
+     "file": "strain.png"
+    },
+    "leap": {
+     "frames": 24,
+     "file": "leap.png"
+    },
+    "settle": {
+     "frames": 40,
+     "file": "settle.png"
+    }
+   },
+   "companions": {
+    "u": 3,
+    "hats": [
+     "cap",
+     "hardhat",
+     "beret"
+    ],
+    "sets": {
+     "cap": {
+      "cell": [
+       43,
+       52
+      ],
+      "anchor_y": 49
+     },
+     "hardhat": {
+      "cell": [
+       43,
+       51
+      ],
+      "anchor_y": 48
+     },
+     "beret": {
+      "cell": [
+       43,
+       50
+      ],
+      "anchor_y": 47
+     }
+    },
+    "states": {
+     "idle": {
+      "frames": 68,
+      "file": "idle.png"
+     },
+     "walk": {
+      "frames": 24,
+      "file": "walk.png"
+     },
+     "work_computer": {
+      "frames": 60,
+      "file": "work_computer.png"
+     },
+     "wave": {
+      "frames": 40,
+      "file": "wave.png"
+     }
+    }
+   }
+  }
+ },
+ "v": "1f2b451b03",
+ "showcase": {
+  "luciel": {
+   "cell": [
+    186,
+    218
+   ],
+   "anchor_y": 209,
+   "states": {
+    "idle": {
+     "frames": 51,
+     "file": "idle.png",
+     "step": 2
+    },
+    "walk": {
+     "frames": 12,
+     "file": "walk.png",
+     "step": 2,
+     "turns": true
+    },
+    "work_computer": {
+     "frames": 60,
+     "file": "work_computer.png",
+     "step": 2
+    },
+    "work_search": {
+     "frames": 36,
+     "file": "work_search.png",
+     "step": 2
+    },
+    "work_web": {
+     "frames": 40,
+     "file": "work_web.png",
+     "step": 2
+    },
+    "work_skill": {
+     "frames": 42,
+     "file": "work_skill.png",
+     "step": 2
+    },
+    "thinking": {
+     "frames": 60,
+     "file": "thinking",
+     "text": true,
+     "step": 2
+    },
+    "attention": {
+     "frames": 60,
+     "file": "attention",
+     "text": true,
+     "step": 2
+    },
+    "asking": {
+     "frames": 60,
+     "file": "asking",
+     "text": true,
+     "step": 2
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true,
+     "step": 2
+    },
+    "error": {
+     "frames": 51,
+     "file": "error",
+     "text": true,
+     "step": 2
+    },
+    "angry": {
+     "frames": 36,
+     "file": "angry",
+     "text": true,
+     "step": 2
+    },
+    "sleeping": {
+     "frames": 50,
+     "file": "sleeping.png",
+     "step": 2
+    },
+    "wave": {
+     "frames": 30,
+     "file": "wave.png",
+     "step": 2
+    },
+    "sing": {
+     "frames": 60,
+     "file": "sing.png",
+     "step": 2
+    },
+    "juggle": {
+     "frames": 60,
+     "file": "juggle.png",
+     "step": 2
+    },
+    "jump": {
+     "frames": 60,
+     "file": "jump.png",
+     "step": 2
+    },
+    "tic": {
+     "frames": 60,
+     "file": "tic.png",
+     "step": 2
+    }
+   },
+   "companions": {
+    "cub": {
+     "cell": [
+      66,
+      55
+     ],
+     "anchor_y": 55,
+     "states": {
+      "idle": {
+       "frames": 4,
+       "file": "idle.png",
+       "step": 2
+      },
+      "walk": {
+       "frames": 5,
+       "file": "walk.png",
+       "step": 2,
+       "turns": true
+      },
+      "wave": {
+       "frames": 4,
+       "file": "wave.png",
+       "step": 2
+      },
+      "celebrate": {
+       "frames": 4,
+       "file": "celebrate",
+       "text": true,
+       "step": 2
+      }
+     }
+    },
+    "flake": {
+     "cell": [
+      56,
+      59
+     ],
+     "anchor_y": 60,
+     "states": {
+      "idle": {
+       "frames": 16,
+       "file": "idle.png",
+       "step": 2
+      },
+      "walk": {
+       "frames": 12,
+       "file": "walk.png",
+       "step": 2,
+       "turns": true
+      },
+      "wave": {
+       "frames": 16,
+       "file": "wave.png",
+       "step": 2
+      },
+      "celebrate": {
+       "frames": 16,
+       "file": "celebrate",
+       "text": true,
+       "step": 2
+      }
+     }
+    },
+    "puff": {
+     "cell": [
+      59,
+      48
+     ],
+     "anchor_y": 48,
+     "states": {
+      "idle": {
+       "frames": 4,
+       "file": "idle.png",
+       "step": 2
+      },
+      "walk": {
+       "frames": 5,
+       "file": "walk.png",
+       "step": 2,
+       "turns": true
+      },
+      "wave": {
+       "frames": 4,
+       "file": "wave.png",
+       "step": 2
+      },
+      "celebrate": {
+       "frames": 4,
+       "file": "celebrate",
+       "text": true,
+       "step": 2
+      }
+     }
+    }
+   }
+  }
+ },
+ "make": {
+  "blueslime": {
+   "cell": [
+    96,
+    81
+   ],
+   "anchor_y": 75,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 24,
+     "file": "walk.png",
+     "turns": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    }
+   }
+  },
+  "violetnaut": {
+   "cell": [
+    48,
+    84
+   ],
+   "anchor_y": 79,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 12,
+     "file": "walk.png",
+     "turns": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    }
+   }
+  },
+  "mintcloud": {
+   "cell": [
+    72,
+    106
+   ],
+   "anchor_y": 101,
+   "states": {
+    "idle": {
+     "frames": 68,
+     "file": "idle.png"
+    },
+    "walk": {
+     "frames": 24,
+     "file": "walk.png",
+     "turns": true
+    },
+    "celebrate": {
+     "frames": 60,
+     "file": "celebrate",
+     "text": true
+    },
+    "jump": {
+     "frames": 30,
+     "file": "jump.png"
+    }
+   }
+  }
+ }
+}

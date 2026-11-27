@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claudlet — 자세히</title>
+<meta name="description" content="설정 화면, 대화창, 그리고 나만의 크리처 만들기.">
+<link rel="canonical" href="https://yeedochi.github.io/Claudlet/ko/details/">
+<link rel="alternate" hreflang="en" href="https://yeedochi.github.io/Claudlet/details/">
+<link rel="alternate" hreflang="ko" href="https://yeedochi.github.io/Claudlet/ko/details/">
+<meta property="og:title" content="claudlet — 자세히">
+<meta property="og:description" content="설정 화면, 대화창, 그리고 나만의 크리처 만들기.">
+<meta property="og:image" content="https://yeedochi.github.io/Claudlet/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+</head>
+<body data-base="../.." data-lang="ko">
+<header class="wrap top">
+  <a class="wordmark" href="../">claudlet</a>
+  <nav>
+    <a href="../">← 돌아가기</a>
+    <a href="../../details/" lang="en">English</a>
+  </nav>
+</header>
+<main>
+<section class="wrap block" id="settings">
+  <h2>설정</h2>
+  <p>앱의 진짜 설정 화면이에요 (저장은 안 돼요)</p>
+  <iframe class="settings-frame" src="../../details/settings-ko.html" title="설정" loading="lazy"></iframe>
+</section>
+
+<section class="wrap block" id="chat">
+  <h2>대화창</h2>
+  
+  <div class="chat-detail">
+    <div class="qt-chat" id="chatwin" data-stages="낯가림|친해지는 중|친구|단짝">
+      <div class="qc-head">
+        <span class="qc-face"></span><b class="qc-who"></b><span class="qc-what"></span>
+        <span class="qc-sp"></span>
+        <button type="button" class="qc-icon qc-gear" tabindex="-1" aria-hidden="true">⚙</button>
+        <button type="button" class="qc-icon qc-eye" aria-pressed="false" title="👁">👁</button>
+        <button type="button" class="qc-icon" tabindex="-1" aria-hidden="true">✕</button>
+      </div>
+      <ul class="qc-menu" hidden><li>포인터: 기본</li><li>포인터: 이미지</li><li>답 말풍선: 대화창 닫혔을 때</li><li>답 말풍선: 항상</li></ul>
+      <div class="qc-love"><span class="qc-love-l"></span><span class="qc-gauge"><i></i></span><span class="qc-what qc-pts"></span></div>
+      <div class="qc-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-tab="pet">펫과의 대화</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="session">세션 활동</button>
+      </div>
+      <ol class="qc-log" aria-live="polite"></ol>
+      <ol class="qc-session" hidden></ol>
+      <div class="qc-chips"><span class="qc-chip">🎯 Konsole 에 대해 <span aria-hidden="true">✕</span></span></div>
+      <form class="qc-bar"><span class="qc-point" aria-hidden="true">🎯</span><input type="text" placeholder="펫에게 할 말 · 엔터로 바로 보내기" aria-label="펫에게 할 말 · 엔터로 바로 보내기" maxlength="80"><button type="submit" class="qc-send" aria-label="send">➤</button></form>
+    </div>
+    <div class="tour-col"><p class="tour-hint">궁금한 걸 눌러 보세요</p><div class="chat-tour" id="chat-tour"></div></div>
+  </div>
+</section>
+
+<section class="wrap block" id="make">
+  <h2>직접 만들기</h2>
+  
+  <div class="scene maker" id="maker">
+    <div class="mk-term"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>claude — ~</span></div><ol class="mk-lines" aria-live="polite"></ol></div>
+    <div class="mk-stage"></div>
+  </div>
+  <div class="show-actions" id="mk-prompts"></div>
+</section>
+
+<section class="wrap block" id="luciel">
+  <h2>이렇게까지 만들 수 있어요</h2>
+  <p>캐릭터 시트로 만들었어요</p>
+  
+  <div class="scene showcase" id="showcase"><div class="floor"></div><span class="show-label"></span></div>
+  <div class="show-actions" id="show-actions"></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/YeeDochi/Claudlet">GitHub</a><a href="https://github.com/YeeDochi/Claudlet/blob/master/src/claudlet/skill/creature-authoring.md">creature-authoring.md</a></div></footer>
+<script type="module" src="../../assets/site.js"></script>
+<script type="module" src="../../assets/theme.js"></script>
+</body>
+</html>
