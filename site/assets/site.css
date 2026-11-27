@@ -323,7 +323,8 @@ main > .block:first-child { border-top: 0; padding-top: 24px; }   /* right under
 .show-actions button.agent { border-color: #6B8AFF; color: #B9C8FF; }
 
 @media (max-width: 760px) {
-  .settings-frame { height: 720px; }
+  /* the settings stack up on a phone; tall enough that the previews show without scrolling inside */
+  .settings-frame { height: 1600px; }
   .chat-detail { grid-template-columns: 1fr; }
   .maker { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; height: 420px; }
   .qt-chat { height: 520px; }
